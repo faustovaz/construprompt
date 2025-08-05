@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <title>{% block title %}Title{% endblock %}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="shortcut icon" hef="{{ url_for('static', filename='favicon.ico') }}" />
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
+    </head>
+    <body>
+        <nav>
+            <div class="nav-wrapper blue darken-3">
+                <a class="brand-logo" href="/"> Construprompt</a>
+                <a class="sidenav-trigger" href="#" data-target="mobile-version" >
+                    <i class="material-icons">menu</i>
+                </a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="/" title="Inincio"><i class="material-icons">home</i></a></li>
+                <li><a href="/marcas-formativas" title="Marcas formativas"><i class="material-icons">assignment</i></a></li>
+                <li><a href="/sobre" title="Sobre"><i class="material-icons">info</i></a></li>
+            </ul>
+            <ul id="mobile-version" class="sidenav blue darken-1">
+                <li class="blue darken-1">
+                    <h4 class="white-text center-align">ConstruPrompt</h4>
+                </li>
+                <li class="blue darken-1">
+                    <a href="/" class="white-text"><i class="material-icons white-text">home</i>Inicio</a>
+                    <a href="/marcas-formativas" class="white-text"><i class="material-icons white-text">assignment</i>Marcas formativas</a>
+                    <a href="/sobre" class="white-text"><i class="material-icons white-text">info</i>Sobre</a>
+                    <!-- <hr style="width: 90%; color: white;"/> -->
+                </li>                
+            </ul>
+            </div>
+        </nav>
+        <nav style="margin-bottom: 2%; margin-top: 2px">
+            <div class="nav-wrapper blue darken-1">
+                <div class="col s12" style="padding-left: 10px">
+                    <a class="breadcrumb" href="/">Construprompt</a>
+                    {% block fnname %} fnname {% endblock %}
+                </div>
+            </div>
+        </nav>
+        {% with messages = get_flashed_messages(with_categories=true) %} 
+            {% if messages %} 
+                {% for category, message in messages %} 
+                    {% if category == 'error' %}
+                        <div class="card-panel red darken-1">{{ message }}</div>
+                    {% else %}
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                M.toast({ html: "{{ message }}", classes: "rounded" });
+                        });
+                        </script>
+                    {% endif %} 
+                {% endfor %} 
+            {% endif %} 
+        {% endwith %}
+
+        <div class="container">{% block content %} {% endblock %}</div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    </body>
+</html>
