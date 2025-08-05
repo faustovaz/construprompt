@@ -1,4 +1,4 @@
-from app import create_app
+from construprompt import create_app
 
 app = create_app()
 
